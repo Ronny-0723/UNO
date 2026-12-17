@@ -323,7 +323,7 @@ io.on('connection', socket => {
   socket.on('room:resume', ({ code, token } = {}) => {
     const room = rooms.get(String(code || '').toUpperCase());
     const player = room?.players.find(p => p.token === token);
-    if (!room || !player) return roomError(socket, '無法恢復座位，請重新加入房間。');
+    if (!room || !player) return socket.emit('room:resumeFailed');
     const previousSocketId = player.socketId;
     player.socketId = socket.id;
     player.online = true;

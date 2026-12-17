@@ -181,11 +181,21 @@ function leaveRoom() {
 }
 
 socket.on('connect', () => {
+  const pill = document.querySelector('.online-pill span');
+  if (pill) pill.textContent = '連線正常';
   if (session?.code && session?.token) socket.emit('room:resume', session);
   else render();
 });
 
 socket.on('room:joined', value => saveSession(value));
+socket.on('room:resumeFailed', () => {
+  clearSession();
+  room = null;
+  renderHome();
+  const inviteCode = new URLSearchParams(location.search).get('room');
+  if (inviteCode) app.querySelector('#room-code').value = inviteCode.toUpperCase();
+  showToast('上次的牌局已結束，請重新建立或加入房間。');
+});
 socket.on('room:update', value => {
   const fresh = !room || room.code !== value.code;
   room = value;
