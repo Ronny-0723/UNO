@@ -27,3 +27,9 @@ pnpm start
 ## 部署注意
 
 Socket.IO 和靜態頁面由同一個 Node.js 程序提供，因此部署平台必須允許長連線/WebSocket。可設定 `PORT`；若需限制跨來源連線，可設定 `ALLOWED_ORIGIN` 為遊戲網站的來源網址。
+
+## 發佈為公開網頁
+
+專案已附上 Render Blueprint 設定。登入 Render 後選擇 **New → Blueprint**，連結 GitHub 帳號並選取 `Ronny-0723/UNO` 的 `main` 分支，再依畫面部署。設定會建立 Node.js Web Service，並使用 `/health` 做健康檢查。
+
+Render 免費服務閒置 15 分鐘後會休眠；下次開啟需要等待服務喚醒。牌局保存在伺服器記憶體中，服務重啟時進行中的牌局會結束。
