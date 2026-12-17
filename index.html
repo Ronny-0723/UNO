@@ -16,11 +16,23 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <div id="modal-root"></div>
     <script>
-      if (location.protocol === "file:") {
-        document.write('<script src="./solo-local.js"><\/script>');
-      } else {
-        document.write('<script src="/socket.io/socket.io.js"><\/script><script src="/app.js"><\/script>');
-      }
+      (() => {
+        const loadSoloGame = () => {
+          const game = document.createElement("script");
+          game.src = "./solo-local.js";
+          document.body.appendChild(game);
+        };
+        if (location.protocol === "file:") return loadSoloGame();
+        const socket = document.createElement("script");
+        socket.src = "/socket.io/socket.io.js";
+        socket.onload = () => {
+          const game = document.createElement("script");
+          game.src = "/app.js";
+          document.body.appendChild(game);
+        };
+        socket.onerror = loadSoloGame;
+        document.body.appendChild(socket);
+      })();
     </script>
   </body>
 </html>
