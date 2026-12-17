@@ -6,6 +6,8 @@
 
 需要 Node.js 20 或更新版本。
 
+Windows 使用者可以雙擊 `start-game.bat`，程式會啟動本機伺服器並開啟遊戲網頁。關閉「UNO Game Server」視窗即可停止遊戲伺服器。
+
 ```sh
 pnpm install
 pnpm start
