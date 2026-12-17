@@ -59,3 +59,11 @@ button:focus-visible, input:focus-visible { outline: 3px solid #a37bda; outline-
 .solo-mode-label { color: #a56628; background: #fff0d5; border-radius: 12px; padding: 4px 8px; font-size: 9px; font-weight: 800; white-space: nowrap; }
 .bot-tag { color: #9b947f; font-size: 8px; margin-left: 4px; font-weight: 500; }
 .bot-seat .seat-avatar { background: #e8e3d4; color: #847b68; }
+
+.topbar { color: #fff; background: #284d38; border-bottom-color: rgba(255,255,255,.14); box-shadow: 0 3px 16px rgba(24,47,34,.12); }
+.brand-name { color: #fff; }
+.brand-name span { color: rgba(255,255,255,.64); }
+.online-pill { color: rgba(255,255,255,.84); }
+.tiny-label { color: rgba(255,255,255,.68); }
+.text-button { color: rgba(255,255,255,.8); }
+.text-button:hover { color: var(--yellow); }
