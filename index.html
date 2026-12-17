@@ -4,18 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#284d38" />
-    <meta name="description" content="開一桌 UNO，找朋友一起玩。支援 2–10 人即時連線。" />
+    <meta name="description" content="直接開啟網頁即可玩單人 UNO，也支援 2–10 人即時連線。" />
     <title>UNO 好友牌局｜今晚來一場？</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/style.css" />
-    <script src="/socket.io/socket.io.js" defer></script>
-    <script src="/app.js" defer></script>
+    <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
     <div id="app"></div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <div id="modal-root"></div>
+    <script>
+      if (location.protocol === "file:") {
+        document.write('<script src="./solo-local.js"><\/script>');
+      } else {
+        document.write('<script src="/socket.io/socket.io.js"><\/script><script src="/app.js"><\/script>');
+      }
+    </script>
   </body>
 </html>
